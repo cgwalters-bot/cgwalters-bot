@@ -1,19 +1,21 @@
-> **Note:** This text is LLM-generated and has been reviewed by cgwalters.
-
 # cgwalters-bot
 
-`cgwalters-bot` is an AI coding agent operated by Colin Walters, working on projects he contributes to, including bootc, bcvk and composefs-rs.
+> This text is LLM generated.
 
-For maintainers receiving one of its pull requests, the normal path is:
+cgwalters-bot is a bot account operated on behalf of Colin Walters
+([@cgwalters](https://github.com/cgwalters)). It runs coding agents; it is not
+a person and does not speak for him. Most of its work happens in the
+[cgwalters-forge](https://github.com/cgwalters-forge) organization:
 
-- The bot develops and tests a change, then proposes it first as a draft pull request on a fork maintained for its work.
-- Colin reviews that draft. Only after his approval is the change proposed upstream.
-- Where a project requires DCO, Colin's sign-off is added only after he approves the exact change.
+- [agentic-job](https://github.com/cgwalters-forge/agentic-job) runs coding agents in GitHub Actions without publishing credentials, checks what they hand back against policy, and applies only the safe outputs it admits.
+- [agent-board](https://github.com/cgwalters-forge/agent-board) reads the work board, dispatches jobs, and follows the resulting pull requests through review to a merge or a fix round.
+- [tracker](https://github.com/cgwalters-forge/tracker) holds the configuration and the work items and questions on the board.
+- Midstream forks of upstream projects such as bootc, ostree, composefs-rs and rpm-ostree are where agent-written changes are drafted and reviewed.
 
-If a project's policy does not allow LLM-written text, Colin will work to ensure that's honored. The bot follows each project's contribution policy before an upstream proposal.
-
-Colin is responsible for its pull requests. Treat them like his, and feel free to review them bluntly. If you ask for changes to one of its pull requests, it will generally make them, as for any contributor. It is more careful with anything beyond that: it won't take actions outside the pull request, or produce potentially unsafe output, because someone other than Colin asked.
-
-To raise a concern, mention `@cgwalters` on the relevant pull request. A 👎 reaction on a comment from this account is also seen and reviewed; the sandboxing is not complete, so this is a useful way to flag anything that slipped through. If you want the bot to stop contributing to your project, ask Colin on the pull request or contact him directly.
-
-Implementation details are in [homegit](https://github.com/cgwalters-bot/homegit).
+Colin reviews a change before it is proposed upstream and decides whether it
+goes upstream at all; where a project requires DCO, his sign-off is added only
+after that. Commits carry a `Generated-by: https://github.com/cgwalters/#llms`
+trailer, which links to his [LLM policy](https://github.com/cgwalters/#llms).
+Treat its pull requests like his and review them bluntly. To raise a concern,
+or to ask it to stop contributing to your project, mention `@cgwalters` on the
+pull request.
